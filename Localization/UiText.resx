@@ -6,8 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0</value></resheader>
   <data name="Menu.File"><value>Archivo</value></data><data name="Menu.Exit"><value>Salir</value></data><data name="Menu.Tools"><value>Herramientas</value></data><data name="Menu.Settings"><value>Configuración</value></data>
   <data name="Tooltip.Compress"><value>Comprime NSP/XCI en NSZ/XCZ.</value></data><data name="Tooltip.Decompress"><value>Descomprime NSZ/XCZ a NSP/XCI.</value></data><data name="Tooltip.Verify"><value>Comprueba la integridad del contenido.</value></data><data name="Tooltip.Info"><value>Muestra información técnica del archivo.</value></data><data name="Tooltip.TitleKeys"><value>Extrae title keys del contenido.</value></data><data name="Tooltip.Extract"><value>Extrae contenido según profundidad y regex.</value></data><data name="Tooltip.Create"><value>Crea un contenedor NSP.</value></data><data name="Tooltip.Undupe"><value>Detecta y gestiona archivos duplicados.</value></data><data name="Tooltip.Add"><value>Añade uno o varios archivos a la cola.</value></data><data name="Tooltip.Remove"><value>Quita los archivos seleccionados de la cola.</value></data><data name="Tooltip.Run"><value>Ejecuta la operación seleccionada.</value></data><data name="Tooltip.Cancel"><value>Detiene la operación actual.</value></data>
-  <data name="Header.Subtitle"><value>Utilidad de archivos Nintendo Switch · arrastra, elige y ejecuta</value></data><data name="Status.Ready"><value>LISTO</value></data><data name="Status.Running"><value>EN EJECUCIÓN</value></data><data name="Status.Completed"><value>COMPLETADA</value></data><data name="Status.Cancelled"><value>CANCELADA</value></data><data name="Status.Error"><value>ERROR</value></data>
-  <data name="Drop.Title"><value>Suelta aquí tus archivos o carpetas</value></data><data name="Drop.Hint"><value>NSP · NSPZ · NSZ · XCI · XCZ · NCZ  —  o haz clic para elegirlos</value></data><data name="Queue.Title"><value>Cola de archivos</value></data><data name="Queue.Add"><value>Añadir archivos</value></data><data name="Queue.Remove"><value>Quitar selección</value></data><data name="Button.Run"><value>Ejecutar operación</value></data><data name="Button.Cancel"><value>Cancelar operación</value></data><data name="Log.Title"><value>Registro de actividad</value></data>
+  <data name="Header.Subtitle"><value>Utilidad de archivos Nintendo Switch · arrastra, elige y ejecuta</value></data><data name="Status.Ready"><value>Listo</value></data><data name="Status.Running"><value>En ejecución</value></data><data name="Status.Completed"><value>Completada</value></data><data name="Status.Cancelled"><value>Cancelada</value></data><data name="Status.Error"><value>Error</value></data>
+  <data name="Drop.Title"><value>Añadir archivos</value></data><data name="Drop.Hint"><value>Arrastra NSP, XCI o carpetas aquí, o elígelos en el explorador</value></data><data name="Queue.Title"><value>En cola</value></data><data name="Queue.Add"><value>Añadir archivos</value></data><data name="Queue.Remove"><value>Quitar selección</value></data><data name="Button.Run"><value>Ejecutar operación</value></data><data name="Button.Cancel"><value>Cancelar</value></data><data name="Log.Title"><value>Registro de actividad</value></data>
   <data name="Settings.Title"><value>Configuración</value></data><data name="Settings.Intro"><value>Personaliza el motor NSZ y el comportamiento de las operaciones.</value></data><data name="Settings.DarkMode"><value>Modo oscuro</value></data><data name="Settings.General"><value>General</value></data><data name="Settings.Performance"><value>Rendimiento</value></data><data name="Settings.Compression"><value>Compresión</value></data><data name="Settings.Verification"><value>Verificación</value></data><data name="Settings.Deduplication"><value>Deduplicación</value></data><data name="Settings.Advanced"><value>Avanzado</value></data><data name="Settings.Language"><value>Idioma</value></data><data name="Settings.Save"><value>Guardar cambios</value></data><data name="Settings.Close"><value>Cancelar</value></data>
   <data name="Field.Executable"><value>Ejecutable NSZ</value></data><data name="Field.Keys"><value>Carpeta de claves</value></data><data name="Field.Output"><value>Directorio de salida</value></data><data name="Field.Level"><value>Nivel de compresión</value></data><data name="Field.BlockSize"><value>Tamaño de bloque (2^x)</value></data><data name="Field.Threads"><value>Hilos</value></data><data name="Field.Multi"><value>Multitarea</value></data><data name="Field.Depth"><value>Profundidad de información</value></data><data name="Field.Verify"><value>Tipo de verificación</value></data><data name="Field.ExtractRegex"><value>Regex de extracción</value></data><data name="Field.Priority"><value>Regex de prioridad</value></data><data name="Field.Whitelist"><value>Regex de lista permitida</value></data><data name="Field.Blacklist"><value>Regex de lista bloqueada</value></data>
   <data name="Toggle.Block"><value>Compresión por bloques</value></data><data name="Toggle.Solid"><value>Compresión sólida</value></data><data name="Toggle.Long"><value>Distancia larga</value></data><data name="Toggle.Keep"><value>Conservar todo</value></data><data name="Toggle.FixPadding"><value>Corregir padding</value></data><data name="Toggle.Overwrite"><value>Sobrescribir</value></data><data name="Toggle.RemoveSource"><value>Eliminar origen</value></data><data name="Toggle.ParseCnmt"><value>Analizar CNMT</value></data><data name="Toggle.RemoveOld"><value>Eliminar versiones antiguas</value></data><data name="Toggle.DryRun"><value>Simulación</value></data><data name="Toggle.Rename"><value>Renombrar duplicados</value></data><data name="Toggle.Hardlink"><value>Usar hardlinks</value></data><data name="Toggle.OldVersions"><value>Incluir versiones antiguas</value></data><data name="Toggle.Machine"><value>Salida para máquinas</value></data><data name="Toggle.Minimal"><value>Salida mínima</value></data>
@@ -19,4 +19,31 @@
   <data name="Nav.Section"><value>OPERACIONES</value></data>
   <data name="Run.Title"><value>Ejecución</value></data>
   <data name="Settings.Appearance"><value>Apariencia</value></data>
+  <data name="Drop.Browse"><value>Examinar…</value></data>
+  <data name="Queue.Empty"><value>La cola está vacía</value></data>
+  <data name="Queue.Count"><value>{0} archivo(s), {1}</value></data>
+  <data name="Queue.Folder"><value>Carpeta</value></data>
+  <data name="Button.RunCount"><value>{0}: {1} archivo(s)</value></data>
+  <data name="Command.Options"><value>Opciones</value></data>
+  <data name="Command.Change"><value>Cambiar</value></data>
+  <data name="Message.AddFiles"><value>Añade archivos para empezar</value></data>
+  <data name="Summary.Level"><value>Nivel {0}</value></data>
+  <data name="Summary.Solid"><value>modo sólido</value></data>
+  <data name="Summary.Block"><value>modo bloque</value></data>
+  <data name="Summary.VerifyQuick"><value>verificación rápida</value></data>
+  <data name="Summary.VerifyFull"><value>verificación completa</value></data>
+  <data name="Summary.OutputSame"><value>salida junto al original</value></data>
+  <data name="Summary.Output"><value>salida en {0}</value></data>
+  <data name="Info.KeysReady.Title"><value>Claves listas</value></data>
+  <data name="Info.KeysReady.Text"><value>prod.keys se ha cargado desde {0}</value></data>
+  <data name="Info.KeysMissing.Title"><value>Faltan las claves</value></data>
+  <data name="Info.KeysMissing.Text"><value>No se encuentra prod.keys en {0}. Elige la carpeta en Configuración.</value></data>
+  <data name="Description.Compress"><value>Convierte NSP y XCI en NSZ y XCZ sin perder datos.</value></data>
+  <data name="Description.Decompress"><value>Devuelve los NSZ y XCZ a sus NSP y XCI originales.</value></data>
+  <data name="Description.Verify"><value>Comprueba que los archivos están completos y sin daños.</value></data>
+  <data name="Description.Info"><value>Muestra los datos técnicos del contenido de cada archivo.</value></data>
+  <data name="Description.TitleKeys"><value>Extrae las title keys de los archivos de la cola.</value></data>
+  <data name="Description.Extract"><value>Extrae el contenido de los archivos a una carpeta.</value></data>
+  <data name="Description.Create"><value>Empaqueta el contenido de una carpeta en un NSP.</value></data>
+  <data name="Description.Undupe"><value>Detecta copias y versiones repetidas entre los archivos.</value></data>
 </root>

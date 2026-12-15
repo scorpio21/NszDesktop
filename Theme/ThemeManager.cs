@@ -1,24 +1,31 @@
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using LaVolpe.Buttons.Net;
-using NszDesktop.Controls;
 
 namespace NszDesktop.Theme;
 
 /// <summary>
-/// Aplica la paleta clara/oscura en ejecución (estilo AOUpdate). La estructura, tamaños, fuentes e iconos
+/// Aplica en ejecución la paleta Windows 11 Fluent (clara u oscura). La estructura, tamaños, fuentes e iconos
 /// se definen en el diseñador; aquí solo se colorea según el rol que el diseñador deja en <see cref="Control.Tag"/>:
 /// <list type="bullet">
-/// <item>Paneles: "lateral", "tarjeta" (redondeada), "pie" (barra inferior), "zona" (soltar archivos, borde discontinuo),
-/// "campo" (marco de un TextBox sin borde), "pill" (etiqueta de estado, color por código), "linea" (separador).</item>
-/// <item>Etiquetas: "ayuda" (texto secundario), "marca" (acento).</item>
-/// <item>LaVolpeButton: "primario", "peligro", "nav" (navegación lateral); sin Tag = secundario.</item>
+/// <item>Paneles: "lateral" (panel de navegación sobre Mica), "capa" (capa de contenido con la esquina superior izquierda
+/// redondeada), "barra" (barra de órdenes inferior), "tarjeta" (tarjeta con borde), "zona" (añadir archivos, borde discontinuo),
+/// "info" (InfoBar, color por código), "pill" (estado, color por código), "acento" (indicador de navegación), "linea".</item>
+/// <item>Etiquetas: "ayuda" (texto secundario), "marca" (acento), "info" (texto de la InfoBar), "glifo" (icono de la InfoBar).</item>
+/// <item>PictureBox: "icono" (se tiñe con el acento).</item>
+/// <item>LaVolpeButton: "primario" (acento), "peligro", "nav" (navegación), "sutil" (sin fondo, texto de acento); sin Tag = estándar.</item>
 /// </list>
 /// </summary>
 public static class ThemeManager
 {
-    private const int Radius = 8;
+    private const int CardRadius = 8;
+    private const int ControlRadius = 4;
     private static readonly HashSet<Control> Highlighted = new();
+    private static readonly ConditionalWeakTable<object, Image> OriginalImages = new();
+
+    public enum InfoSeverity { Success, Warning, Error }
 
     public static ThemePalette Current { get; private set; } = ThemePalette.Dark;
 
@@ -30,7 +37,7 @@ public static class ThemeManager
         form.ForeColor = Current.Text;
         Visit(form, Current.Background);
         form.ResumeLayout(true);
-        ApplyTitleBar(form, Current.IsDark);
+        ApplyTitleBar(form, Current);
         form.Invalidate(true);
     }
 
@@ -39,16 +46,34 @@ public static class ThemeManager
     {
         if (on) Highlighted.Add(zone); else Highlighted.Remove(zone);
         zone.BackColor = on ? Blend(Current.Card, Current.Primary, 0.12) : Current.Card;
-        foreach (Control child in zone.Controls) child.BackColor = zone.BackColor;
+        foreach (Control child in zone.Controls) if (child is not LaVolpeButton) child.BackColor = zone.BackColor;
         zone.Invalidate();
     }
 
-    /// <summary>Colorea la píldora de estado: fondo suave del color semántico y texto en ese color.</summary>
+    /// <summary>Colorea la etiqueta de estado: fondo suave del color semántico y texto en ese color.</summary>
     public static void SetPill(Panel pill, Label label, Color status)
     {
-        pill.BackColor = Blend(Current.Background, status, Current.IsDark ? 0.2 : 0.14);
+        pill.BackColor = Blend(Current.Layer, status, Current.IsDark ? 0.18 : 0.14);
         label.BackColor = pill.BackColor;
-        label.ForeColor = status;
+        label.ForeColor = Current.IsDark ? status : Blend(status, Color.Black, 0.25);
+    }
+
+    /// <summary>Colorea una InfoBar de Fluent (fondo, borde e icono) según su gravedad.</summary>
+    public static void SetInfoBar(Panel bar, Label glyph, InfoSeverity severity)
+    {
+        var p = Current;
+        var (back, icon) = severity switch
+        {
+            InfoSeverity.Success => (p.IsDark ? Color.FromArgb(57, 61, 27) : Color.FromArgb(223, 246, 221), p.Success),
+            InfoSeverity.Warning => (p.IsDark ? Color.FromArgb(67, 53, 25) : Color.FromArgb(255, 244, 206), p.Warning),
+            _ => (p.IsDark ? Color.FromArgb(68, 39, 38) : Color.FromArgb(253, 231, 233), p.Danger)
+        };
+        if (SystemInformation.HighContrast) (back, icon) = (SystemColors.Window, SystemColors.WindowText);
+        bar.BackColor = back;
+        foreach (Control child in bar.Controls) { child.BackColor = back; child.ForeColor = p.Text; }
+        glyph.ForeColor = icon;
+        glyph.Text = severity switch { InfoSeverity.Success => "", InfoSeverity.Warning => "", _ => "" };
+        bar.Invalidate();
     }
 
     /// <summary>Mezcla dos colores: 0 devuelve <paramref name="from"/>, 1 devuelve <paramref name="to"/>.</summary>
@@ -77,29 +102,29 @@ public static class ThemeManager
                 case MenuStrip menu:
                     menu.BackColor = p.Background;
                     menu.ForeColor = p.Text;
-                    menu.Renderer = p.IsDark ? new DarkMenuRenderer() : new ToolStripProfessionalRenderer();
-                    foreach (ToolStripItem item in menu.Items) ApplyMenuItem(item, p);
                     continue;
 
-                case SplitContainer split:
-                    split.BackColor = p.Background;
-                    back = p.Background;
-                    break;
-
-                case Panel panel: // también los paneles internos del SplitContainer
+                case Panel panel:
                     back = role switch
                     {
-                        "lateral" => p.Sidebar,
+                        "lateral" or "barra" => p.Background,
+                        "capa" => p.Layer,
                         "tarjeta" or "zona" or "pie" => p.Card,
                         "campo" => p.Input,
                         "linea" => p.Border,
-                        "pill" => panel.BackColor,
+                        "acento" => p.Primary,
+                        "pill" or "info" => panel.BackColor,
                         _ => parentBack
                     };
                     panel.BackColor = back;
                     panel.ForeColor = p.Text;
-                    if (role is "tarjeta" or "zona" or "pill") Round(panel);
+                    if (role is "tarjeta" or "zona" or "info") Round(panel, CardRadius);
+                    if (role is "pill" or "acento") Round(panel, ControlRadius);
+                    if (role == "tarjeta") Hook(panel, PaintCard);
                     if (role == "zona") Hook(panel, PaintZone);
+                    if (role == "info") Hook(panel, PaintCard);
+                    if (role == "capa") { RoundTopLeft(panel); Hook(panel, PaintLayer); }
+                    if (role == "barra") Hook(panel, PaintTopLine);
                     if (role == "campo") HookField(panel);
                     if (role == "zona" && Highlighted.Contains(panel)) back = panel.BackColor = Blend(p.Card, p.Primary, 0.12);
                     if (panel.AutoScroll) DarkScrollBars(panel, p.IsDark);
@@ -112,9 +137,10 @@ public static class ThemeManager
                     break;
 
                 case ListBox list:
-                    list.BackColor = p.Input;
+                    list.BackColor = list.Parent?.Tag as string == "tarjeta" ? p.Card : p.Input;
                     list.ForeColor = p.Text;
                     DarkScrollBars(list, p.IsDark);
+                    list.Invalidate();
                     break;
 
                 case NumericUpDown numeric:
@@ -127,7 +153,7 @@ public static class ThemeManager
                     combo.BackColor = p.Input;
                     combo.ForeColor = p.Text;
                     combo.FlatStyle = p.IsDark ? FlatStyle.Standard : FlatStyle.Flat; // en oscuro el tema nativo DarkMode_CFD pinta el botón
-                    DarkScrollBars(combo, p.IsDark, "DarkMode_CFD"); // botón desplegable y lista oscuros
+                    DarkScrollBars(combo, p.IsDark, "DarkMode_CFD");
                     if (combo.DropDownStyle == ComboBoxStyle.DropDownList)
                     {
                         combo.DrawMode = SystemInformation.HighContrast ? DrawMode.Normal : DrawMode.OwnerDrawFixed;
@@ -144,8 +170,19 @@ public static class ThemeManager
                     check.FlatAppearance.MouseOverBackColor = parentBack;
                     break;
 
+                case ProgressBar progress:
+                    progress.BackColor = p.Border;
+                    progress.ForeColor = p.Primary;
+                    FlatProgress(progress);
+                    break;
+
+                case PictureBox picture:
+                    picture.BackColor = parentBack;
+                    if (role == "icono" && picture.Image is not null) picture.Image = Tint(Original(picture, picture.Image), p.Primary);
+                    break;
+
                 case Label label:
-                    if (role == "pill") break; // lo colorea SetPill
+                    if (role is "pill" or "info" or "glifo") break; // los colorean SetPill y SetInfoBar
                     label.BackColor = parentBack;
                     label.ForeColor = role switch { "ayuda" => p.Muted, "marca" => p.Brand, _ => p.Text };
                     break;
@@ -165,12 +202,14 @@ public static class ThemeManager
         var p = Current;
         var (normal, hover, pressed, text) = role switch
         {
-            "primario" => (p.Primary, p.PrimaryHover, p.PrimaryPressed, Color.White),
-            "peligro" => (p.Danger, Blend(p.Danger, Color.White, 0.12), Blend(p.Danger, Color.Black, 0.15), Color.White),
+            "primario" => (p.Primary, p.PrimaryHover, p.PrimaryPressed, p.PrimaryText),
+            "peligro" => (p.Danger, Blend(p.Danger, p.Layer, 0.12), Blend(p.Danger, p.Layer, 0.24), p.PrimaryText),
             "nav" => (parentBack, p.Hover, p.Pressed, p.Text),
+            "sutil" => (parentBack, p.Hover, p.Pressed, p.Brand),
             _ => (p.Control, p.ControlHover, p.Pressed, p.Text)
         };
         if (SystemInformation.HighContrast) (normal, hover, pressed, text) = (SystemColors.Control, SystemColors.Highlight, SystemColors.Highlight, SystemColors.ControlText);
+        var accent = role is "primario" or "peligro";
 
         button.BeginDelayDrawing();
         button.BackColor = parentBack;
@@ -183,54 +222,96 @@ public static class ThemeManager
         palette.HoverBackColor = hover;
         palette.PressedBackColor = pressed;
         palette.CheckedBackColor = p.Selected;
-        palette.DisabledBackColor = role is "primario" or "peligro" ? Blend(normal, parentBack, 0.55) : normal;
+        palette.DisabledBackColor = accent ? p.Control : normal;
         palette.TextColor = text;
         palette.HoverTextColor = text;
-        palette.DisabledTextColor = role is "primario" or "peligro" ? Blend(text, parentBack, 0.35) : p.Muted;
+        palette.DisabledTextColor = p.Muted;
         palette.FocusColor = p.Primary;
+        // Los iconos del diseñador se tiñen con el color del texto del botón, como los glifos de Fluent.
+        if (button.Picture is not null) button.Picture = Tint(Original(button, button.Picture), text);
         button.EndDelayDrawing();
-        // LaVolpe (Flat/Hover) pinta siempre un anillo 3D blanco/gris de 1 px en el borde exterior, después del evento Paint.
+        // LaVolpe (Flat/Hover) pinta un anillo 3D de 1 px en el borde exterior, después del evento Paint.
         // La región redondeada se recorta 1 px hacia dentro para que ese anillo no se vea.
-        Round(button, inset: 1);
+        Round(button, ControlRadius, inset: 1);
         button.RedrawButton();
     }
 
-    private static void ApplyMenuItem(ToolStripItem item, ThemePalette p)
+    // ── Iconos ───────────────────────────────────────────────────────────────────────
+
+    private static Image Original(object owner, Image current) => OriginalImages.GetValue(owner, _ => current);
+
+    /// <summary>Copia de la imagen con todos sus píxeles del color indicado, conservando la transparencia.</summary>
+    private static Image Tint(Image source, Color color)
     {
-        item.ForeColor = p.Text;
-        if (item is ToolStripMenuItem menuItem)
+        var result = new Bitmap(source.Width, source.Height, PixelFormat.Format32bppArgb);
+        using var g = Graphics.FromImage(result);
+        var matrix = new ColorMatrix(new[]
         {
-            menuItem.DropDown.BackColor = p.IsDark ? p.Card : SystemColors.Menu;
-            foreach (ToolStripItem child in menuItem.DropDownItems) ApplyMenuItem(child, p);
-        }
+            new float[] { 0, 0, 0, 0, 0 },
+            new float[] { 0, 0, 0, 0, 0 },
+            new float[] { 0, 0, 0, 0, 0 },
+            new float[] { 0, 0, 0, 1, 0 },
+            new float[] { color.R / 255f, color.G / 255f, color.B / 255f, 0, 1 }
+        });
+        using var attributes = new ImageAttributes();
+        attributes.SetColorMatrix(matrix);
+        g.DrawImage(source, new Rectangle(0, 0, source.Width, source.Height), 0, 0, source.Width, source.Height, GraphicsUnit.Pixel, attributes);
+        return result;
     }
 
     // ── Formas y pintado ─────────────────────────────────────────────────────────────
 
-    private static void Round(Control control, int inset = 0)
+    private static readonly ConditionalWeakTable<Control, int[]> RoundSpecs = new();
+
+    private static void Round(Control control, int radius, int inset = 0)
     {
+        RoundSpecs.AddOrUpdate(control, new[] { radius, inset });
         control.SizeChanged -= OnRoundedSizeChanged;
-        control.SizeChanged -= OnRoundedInsetSizeChanged;
-        control.SizeChanged += inset == 0 ? OnRoundedSizeChanged : OnRoundedInsetSizeChanged;
-        SetRoundRegion(control, inset);
+        control.SizeChanged += OnRoundedSizeChanged;
+        SetRoundRegion(control);
     }
 
-    private static void OnRoundedSizeChanged(object? sender, EventArgs e) => SetRoundRegion((Control)sender!, 0);
-    private static void OnRoundedInsetSizeChanged(object? sender, EventArgs e) => SetRoundRegion((Control)sender!, 1);
+    private static void OnRoundedSizeChanged(object? sender, EventArgs e) => SetRoundRegion((Control)sender!);
 
-    private static void SetRoundRegion(Control control, int inset)
+    private static int Scale(Control control, float value) => Math.Max(1, (int)Math.Round(value * control.DeviceDpi / 96.0));
+
+    private static void SetRoundRegion(Control control)
     {
-        var radius = Math.Max(1, (int)Math.Round(Radius * control.DeviceDpi / 96.0));
+        if (!RoundSpecs.TryGetValue(control, out var spec)) return;
+        var radius = Scale(control, spec[0]);
+        var inset = spec[1];
         var bounds = new Rectangle(inset, inset, control.Width - inset * 2, control.Height - inset * 2);
         var old = control.Region;
-        if (bounds.Width <= radius * 2 || bounds.Height <= radius * 2) control.Region = null;
-        else if (SystemInformation.HighContrast) control.Region = new Region(bounds);
+        if (bounds.Width <= radius * 2 || bounds.Height <= radius * 2 || SystemInformation.HighContrast) control.Region = null;
         else
         {
             using var path = RoundedPath(bounds, radius);
             control.Region = new Region(path);
         }
         old?.Dispose();
+    }
+
+    /// <summary>Capa de contenido de Fluent: solo la esquina superior izquierda va redondeada.</summary>
+    private static void RoundTopLeft(Control control)
+    {
+        void Set(object? s, EventArgs e)
+        {
+            var r = Scale(control, CardRadius) * 2;
+            var old = control.Region;
+            if (SystemInformation.HighContrast || control.Width <= r || control.Height <= r) { control.Region = null; old?.Dispose(); return; }
+            using var path = new GraphicsPath();
+            path.AddArc(0, 0, r, r, 180, 90);
+            path.AddLine(r / 2, 0, control.Width, 0);
+            path.AddLine(control.Width, 0, control.Width, control.Height);
+            path.AddLine(control.Width, control.Height, 0, control.Height);
+            path.CloseFigure();
+            control.Region = new Region(path);
+            old?.Dispose();
+        }
+        control.SizeChanged -= LayerSizeChanged;
+        control.SizeChanged += LayerSizeChanged;
+        Set(null, EventArgs.Empty);
+        static void LayerSizeChanged(object? s, EventArgs e) => RoundTopLeft((Control)s!);
     }
 
     private static GraphicsPath RoundedPath(RectangleF r, float radius)
@@ -252,15 +333,46 @@ public static class ThemeManager
         control.Invalidate();
     }
 
+    private static void PaintCard(object? sender, PaintEventArgs e)
+    {
+        var card = (Control)sender!;
+        var scale = card.DeviceDpi / 96f;
+        var border = card.Tag as string == "info" ? Blend(card.BackColor, Current.Text, 0.08) : Current.CardBorder;
+        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        using var pen = new Pen(border, scale);
+        using var path = RoundedPath(new RectangleF(0.5f * scale, 0.5f * scale, card.Width - scale - 0.5f, card.Height - scale - 0.5f), (CardRadius - 0.5f) * scale);
+        e.Graphics.DrawPath(pen, path);
+    }
+
     private static void PaintZone(object? sender, PaintEventArgs e)
     {
         var zone = (Control)sender!;
         var on = Highlighted.Contains(zone);
         var scale = zone.DeviceDpi / 96f;
-        using var pen = new Pen(on ? Current.Primary : Current.Border, (on ? 2f : 1.5f) * scale) { DashStyle = on ? DashStyle.Solid : DashStyle.Dash };
+        using var pen = new Pen(on ? Current.Primary : Current.ZoneBorder, (on ? 2f : 1f) * scale) { DashStyle = on ? DashStyle.Solid : DashStyle.Dash };
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = RoundedPath(new RectangleF(1.5f * scale, 1.5f * scale, zone.Width - 3f * scale - 1, zone.Height - 3f * scale - 1), (Radius - 1) * scale);
+        using var path = RoundedPath(new RectangleF(1f * scale, 1f * scale, zone.Width - 2f * scale - 1, zone.Height - 2f * scale - 1), (CardRadius - 1) * scale);
         e.Graphics.DrawPath(pen, path);
+    }
+
+    private static void PaintLayer(object? sender, PaintEventArgs e)
+    {
+        var layer = (Control)sender!;
+        var r = CardRadius * layer.DeviceDpi / 96f * 2;
+        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        using var pen = new Pen(Current.LayerBorder);
+        using var path = new GraphicsPath();
+        path.AddLine(0.5f, layer.Height, 0.5f, r / 2);
+        path.AddArc(0.5f, 0.5f, r, r, 180, 90);
+        path.AddLine(r / 2, 0.5f, layer.Width, 0.5f);
+        e.Graphics.DrawPath(pen, path);
+    }
+
+    private static void PaintTopLine(object? sender, PaintEventArgs e)
+    {
+        var bar = (Control)sender!;
+        using var pen = new Pen(Current.LayerBorder);
+        e.Graphics.DrawLine(pen, 0, 0, bar.Width, 0);
     }
 
     private static void HookField(Panel field)
@@ -277,27 +389,32 @@ public static class ThemeManager
 
     private static void RepaintParent(object? sender, EventArgs e) => ((Control)sender!).Parent?.Invalidate();
 
+    /// <summary>Campo de texto Fluent: borde fino y línea inferior que pasa al acento con el foco.</summary>
     private static void PaintField(object? sender, PaintEventArgs e)
     {
         var field = (Control)sender!;
-        using var pen = new Pen(field.ContainsFocus ? Current.Primary : Current.Border);
+        var focus = field.ContainsFocus;
+        using var pen = new Pen(Current.Border);
         e.Graphics.DrawRectangle(pen, 0, 0, field.Width - 1, field.Height - 1);
+        var thick = focus ? Scale(field, 2) : 1;
+        using var bottom = new SolidBrush(focus ? Current.Primary : Current.FieldUnderline);
+        e.Graphics.FillRectangle(bottom, 0, field.Height - thick, field.Width, thick);
     }
 
     private static void DrawComboItem(object? sender, DrawItemEventArgs e)
     {
         var combo = (ComboBox)sender!;
         var selected = (e.State & DrawItemState.Selected) != 0;
-        using var brush = new SolidBrush(selected ? Current.Primary : combo.BackColor);
+        using var brush = new SolidBrush(selected ? Current.Selected : combo.BackColor);
         e.Graphics.FillRectangle(brush, e.Bounds);
         var text = e.Index >= 0 && e.Index < combo.Items.Count ? combo.GetItemText(combo.Items[e.Index]) : combo.Text;
-        TextRenderer.DrawText(e.Graphics, text, combo.Font, Rectangle.Inflate(e.Bounds, -4, 0), selected ? Color.White : combo.ForeColor,
+        TextRenderer.DrawText(e.Graphics, text, combo.Font, Rectangle.Inflate(e.Bounds, -4, 0), combo.ForeColor,
             TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
     }
 
-    // ── Barras de desplazamiento y barra de título oscuras (Windows 10 1809+) ──────────
+    // ── Controles nativos: barras de desplazamiento, barra de progreso y barra de título ──
 
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, string> NativeThemes = new();
+    private static readonly ConditionalWeakTable<Control, string> NativeThemes = new();
 
     /// <summary>Tema visual nativo de Windows (barras de desplazamiento, flechas) acorde al modo; se reaplica si se recrea el handle.</summary>
     private static void DarkScrollBars(Control control, bool dark, string darkTheme = "DarkMode_Explorer")
@@ -316,12 +433,36 @@ public static class ThemeManager
         control.Invalidate();
     }
 
-    private static void ApplyTitleBar(Form form, bool dark)
+    /// <summary>Barra de progreso plana con el acento (sin el verde del tema del sistema).</summary>
+    private static void FlatProgress(ProgressBar progress)
     {
         void Set()
         {
-            var value = dark ? 1 : 0;
-            _ = DwmSetWindowAttribute(form.Handle, 20, ref value, sizeof(int));
+            if (SystemInformation.HighContrast) return;
+            _ = SetWindowTheme(progress.Handle, "", "");
+            _ = SendMessage(progress.Handle, 0x0409, IntPtr.Zero, ToColorRef(progress.ForeColor)); // PBM_SETBARCOLOR
+            _ = SendMessage(progress.Handle, 0x2001, IntPtr.Zero, ToColorRef(progress.BackColor)); // PBM_SETBKCOLOR
+        }
+        progress.HandleCreated -= OnProgressHandleCreated;
+        progress.HandleCreated += OnProgressHandleCreated;
+        if (progress.IsHandleCreated) Set();
+        static void OnProgressHandleCreated(object? s, EventArgs e) => FlatProgress((ProgressBar)s!);
+    }
+
+    private static IntPtr ToColorRef(Color c) => (IntPtr)(c.R | (c.G << 8) | (c.B << 16));
+
+    /// <summary>Barra de título oscura o clara, del mismo color que el fondo Mica (Windows 11).</summary>
+    private static void ApplyTitleBar(Form form, ThemePalette p)
+    {
+        void Set()
+        {
+            var dark = p.IsDark ? 1 : 0;
+            _ = DwmSetWindowAttribute(form.Handle, 20, ref dark, sizeof(int)); // DWMWA_USE_IMMERSIVE_DARK_MODE
+            if (SystemInformation.HighContrast) return;
+            var caption = (int)ToColorRef(p.Background);
+            var text = (int)ToColorRef(p.Text);
+            _ = DwmSetWindowAttribute(form.Handle, 35, ref caption, sizeof(int)); // DWMWA_CAPTION_COLOR
+            _ = DwmSetWindowAttribute(form.Handle, 36, ref text, sizeof(int));    // DWMWA_TEXT_COLOR
         }
         if (form.IsHandleCreated) Set(); else form.HandleCreated += (_, _) => Set();
     }
@@ -329,35 +470,50 @@ public static class ThemeManager
     [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
     private static extern int SetWindowTheme(IntPtr hWnd, string? subAppName, string? subIdList);
 
+    [DllImport("user32.dll")]
+    private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 }
 
-/// <summary>Paleta de AOUpdate (TemaConfiguracion) más colores semánticos de estado.</summary>
+/// <summary>Paleta Windows 11 Fluent (Mica, capa, tarjeta, acento) más colores semánticos de estado.</summary>
 public sealed record ThemePalette(
-    bool IsDark, Color Background, Color Sidebar, Color Card, Color Input, Color Border, Color Text, Color Muted, Color Brand,
-    Color Primary, Color PrimaryHover, Color PrimaryPressed, Color Hover, Color Pressed, Color Selected, Color Control, Color ControlHover,
+    bool IsDark, Color Background, Color Layer, Color LayerBorder, Color Card, Color CardBorder, Color Input, Color Border,
+    Color FieldUnderline, Color ZoneBorder, Color Text, Color Muted, Color Brand,
+    Color Primary, Color PrimaryHover, Color PrimaryPressed, Color PrimaryText,
+    Color Hover, Color Pressed, Color Selected, Color Control, Color ControlHover,
     Color Success, Color Warning, Color Danger)
 {
     public static ThemePalette Dark { get; } = new(
-        true, Color.FromArgb(30, 30, 30), Color.FromArgb(37, 37, 40), Color.FromArgb(40, 40, 43), Color.FromArgb(30, 30, 30),
-        Color.FromArgb(85, 91, 102), Color.WhiteSmoke, Color.FromArgb(180, 188, 200), Color.FromArgb(77, 166, 255),
-        Color.FromArgb(15, 108, 189), Color.FromArgb(20, 125, 210), Color.FromArgb(12, 87, 153),
-        Color.FromArgb(54, 54, 58), Color.FromArgb(65, 65, 69), Color.FromArgb(28, 52, 82), Color.FromArgb(52, 52, 56), Color.FromArgb(62, 62, 67),
-        Color.FromArgb(52, 199, 123), Color.FromArgb(240, 180, 41), Color.FromArgb(176, 52, 52));
+        IsDark: true,
+        Background: Color.FromArgb(32, 32, 32), Layer: Color.FromArgb(39, 39, 39), LayerBorder: Color.FromArgb(51, 51, 51),
+        Card: Color.FromArgb(45, 45, 45), CardBorder: Color.FromArgb(56, 56, 56), Input: Color.FromArgb(45, 45, 45),
+        Border: Color.FromArgb(60, 60, 60), FieldUnderline: Color.FromArgb(154, 154, 154), ZoneBorder: Color.FromArgb(90, 90, 90),
+        Text: Color.White, Muted: Color.FromArgb(197, 197, 197), Brand: Color.FromArgb(96, 205, 255),
+        Primary: Color.FromArgb(96, 205, 255), PrimaryHover: Color.FromArgb(90, 186, 230), PrimaryPressed: Color.FromArgb(81, 166, 205),
+        PrimaryText: Color.Black,
+        Hover: Color.FromArgb(45, 45, 45), Pressed: Color.FromArgb(41, 41, 41), Selected: Color.FromArgb(45, 45, 45),
+        Control: Color.FromArgb(58, 58, 58), ControlHover: Color.FromArgb(69, 69, 69),
+        Success: Color.FromArgb(108, 203, 95), Warning: Color.FromArgb(252, 225, 0), Danger: Color.FromArgb(255, 153, 164));
 
     public static ThemePalette Light { get; } = new(
-        false, Color.FromArgb(247, 248, 250), Color.FromArgb(238, 241, 245), Color.White, Color.FromArgb(250, 251, 252),
-        Color.FromArgb(205, 212, 222), Color.FromArgb(31, 31, 31), Color.FromArgb(77, 85, 95), Color.FromArgb(15, 108, 189),
-        Color.FromArgb(15, 108, 189), Color.FromArgb(20, 125, 210), Color.FromArgb(12, 87, 153),
-        Color.FromArgb(232, 239, 248), Color.FromArgb(220, 230, 242), Color.FromArgb(222, 236, 252), Color.FromArgb(236, 240, 245), Color.FromArgb(226, 233, 244),
-        Color.FromArgb(5, 140, 90), Color.FromArgb(180, 83, 9), Color.FromArgb(185, 45, 45));
+        IsDark: false,
+        Background: Color.FromArgb(243, 243, 243), Layer: Color.FromArgb(249, 249, 249), LayerBorder: Color.FromArgb(229, 229, 229),
+        Card: Color.White, CardBorder: Color.FromArgb(229, 229, 229), Input: Color.White,
+        Border: Color.FromArgb(229, 229, 229), FieldUnderline: Color.FromArgb(134, 134, 134), ZoneBorder: Color.FromArgb(160, 160, 160),
+        Text: Color.FromArgb(26, 26, 26), Muted: Color.FromArgb(93, 93, 93), Brand: Color.FromArgb(0, 95, 184),
+        Primary: Color.FromArgb(0, 95, 184), PrimaryHover: Color.FromArgb(25, 110, 191), PrimaryPressed: Color.FromArgb(49, 131, 202),
+        PrimaryText: Color.White,
+        Hover: Color.FromArgb(234, 234, 234), Pressed: Color.FromArgb(237, 237, 237), Selected: Color.FromArgb(234, 234, 234),
+        Control: Color.FromArgb(232, 232, 232), ControlHover: Color.FromArgb(222, 222, 222),
+        Success: Color.FromArgb(15, 123, 15), Warning: Color.FromArgb(157, 93, 0), Danger: Color.FromArgb(196, 43, 28));
 
     public static ThemePalette HighContrast { get; } = new(
-        false, SystemColors.Window, SystemColors.Window, SystemColors.Window, SystemColors.Window,
-        SystemColors.WindowText, SystemColors.WindowText, SystemColors.WindowText, SystemColors.Highlight,
-        SystemColors.Highlight, SystemColors.Highlight, SystemColors.Highlight,
+        false, SystemColors.Window, SystemColors.Window, SystemColors.WindowText, SystemColors.Window, SystemColors.WindowText,
+        SystemColors.Window, SystemColors.WindowText, SystemColors.WindowText, SystemColors.WindowText,
+        SystemColors.WindowText, SystemColors.WindowText, SystemColors.Highlight,
+        SystemColors.Highlight, SystemColors.Highlight, SystemColors.Highlight, SystemColors.HighlightText,
         SystemColors.Highlight, SystemColors.Highlight, SystemColors.Highlight, SystemColors.Control, SystemColors.Highlight,
         SystemColors.WindowText, SystemColors.WindowText, SystemColors.WindowText);
 }
-

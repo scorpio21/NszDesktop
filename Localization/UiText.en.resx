@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>2.0</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0</value></resheader>
-  <data name="Menu.File"><value>File</value></data><data name="Menu.Exit"><value>Exit</value></data><data name="Menu.Tools"><value>Tools</value></data><data name="Menu.Settings"><value>Settings</value></data><data name="Header.Subtitle"><value>Nintendo Switch archive utility · drag, choose, run</value></data><data name="Status.Ready"><value>READY</value></data><data name="Status.Running"><value>RUNNING</value></data><data name="Status.Completed"><value>COMPLETED</value></data><data name="Status.Cancelled"><value>CANCELLED</value></data><data name="Status.Error"><value>ERROR</value></data>
+  <data name="Menu.File"><value>File</value></data><data name="Menu.Exit"><value>Exit</value></data><data name="Menu.Tools"><value>Tools</value></data><data name="Menu.Settings"><value>Settings</value></data><data name="Header.Subtitle"><value>Nintendo Switch archive utility · drag, choose, run</value></data><data name="Status.Ready"><value>Ready</value></data><data name="Status.Running"><value>Running</value></data><data name="Status.Completed"><value>Completed</value></data><data name="Status.Cancelled"><value>Cancelled</value></data><data name="Status.Error"><value>Error</value></data>
   <data name="Tooltip.Compress"><value>Compress NSP/XCI into NSZ/XCZ.</value></data><data name="Tooltip.Decompress"><value>Decompress NSZ/XCZ into NSP/XCI.</value></data><data name="Tooltip.Verify"><value>Check content integrity.</value></data><data name="Tooltip.Info"><value>Show technical file information.</value></data><data name="Tooltip.TitleKeys"><value>Extract title keys from content.</value></data><data name="Tooltip.Extract"><value>Extract content using depth and regex.</value></data><data name="Tooltip.Create"><value>Create an NSP container.</value></data><data name="Tooltip.Undupe"><value>Detect and manage duplicate files.</value></data><data name="Tooltip.Add"><value>Add one or more files to the queue.</value></data><data name="Tooltip.Remove"><value>Remove selected files from the queue.</value></data><data name="Tooltip.Run"><value>Run the selected operation.</value></data><data name="Tooltip.Cancel"><value>Stop the current operation.</value></data>
-  <data name="Drop.Title"><value>Drop files or folders here</value></data><data name="Drop.Hint"><value>NSP · NSPZ · NSZ · XCI · XCZ · NCZ  —  or click to browse</value></data><data name="Queue.Title"><value>File queue</value></data><data name="Queue.Add"><value>Add files</value></data><data name="Queue.Remove"><value>Remove selection</value></data><data name="Button.Run"><value>Run operation</value></data><data name="Button.Cancel"><value>Cancel operation</value></data><data name="Log.Title"><value>Activity log</value></data>
+  <data name="Drop.Title"><value>Add files</value></data><data name="Drop.Hint"><value>Drag NSP, XCI files or folders here, or browse for them</value></data><data name="Queue.Title"><value>Queue</value></data><data name="Queue.Add"><value>Add files</value></data><data name="Queue.Remove"><value>Remove selection</value></data><data name="Button.Run"><value>Run operation</value></data><data name="Button.Cancel"><value>Cancel</value></data><data name="Log.Title"><value>Activity log</value></data>
   <data name="Settings.Title"><value>Settings</value></data><data name="Settings.Intro"><value>Customize the NSZ engine and operation behavior.</value></data><data name="Settings.DarkMode"><value>Dark mode</value></data><data name="Settings.General"><value>General</value></data><data name="Settings.Performance"><value>Performance</value></data><data name="Settings.Compression"><value>Compression</value></data><data name="Settings.Verification"><value>Verification</value></data><data name="Settings.Deduplication"><value>Deduplication</value></data><data name="Settings.Advanced"><value>Advanced</value></data><data name="Settings.Language"><value>Language</value></data><data name="Settings.Save"><value>Save changes</value></data><data name="Settings.Close"><value>Cancel</value></data>
   <data name="Field.Executable"><value>NSZ executable</value></data><data name="Field.Keys"><value>Keys folder</value></data><data name="Field.Output"><value>Output directory</value></data><data name="Field.Level"><value>Compression level</value></data><data name="Field.BlockSize"><value>Block size (2^x)</value></data><data name="Field.Threads"><value>Threads</value></data><data name="Field.Multi"><value>Multitasking</value></data><data name="Field.Depth"><value>Info depth</value></data><data name="Field.Verify"><value>Verification type</value></data><data name="Field.ExtractRegex"><value>Extraction regex</value></data><data name="Field.Priority"><value>Priority regex</value></data><data name="Field.Whitelist"><value>Whitelist regex</value></data><data name="Field.Blacklist"><value>Blacklist regex</value></data>
   <data name="Toggle.Block"><value>Block compression</value></data><data name="Toggle.Solid"><value>Solid compression</value></data><data name="Toggle.Long"><value>Long distance</value></data><data name="Toggle.Keep"><value>Keep everything</value></data><data name="Toggle.FixPadding"><value>Fix padding</value></data><data name="Toggle.Overwrite"><value>Overwrite</value></data><data name="Toggle.RemoveSource"><value>Remove source</value></data><data name="Toggle.ParseCnmt"><value>Parse CNMT</value></data><data name="Toggle.RemoveOld"><value>Remove old versions</value></data><data name="Toggle.DryRun"><value>Dry run</value></data><data name="Toggle.Rename"><value>Rename duplicates</value></data><data name="Toggle.Hardlink"><value>Use hardlinks</value></data><data name="Toggle.OldVersions"><value>Include old versions</value></data><data name="Toggle.Machine"><value>Machine-readable output</value></data><data name="Toggle.Minimal"><value>Minimal output</value></data>
@@ -14,4 +14,31 @@
   <data name="Nav.Section"><value>OPERATIONS</value></data>
   <data name="Run.Title"><value>Execution</value></data>
   <data name="Settings.Appearance"><value>Appearance</value></data>
+  <data name="Drop.Browse"><value>Browse…</value></data>
+  <data name="Queue.Empty"><value>The queue is empty</value></data>
+  <data name="Queue.Count"><value>{0} file(s), {1}</value></data>
+  <data name="Queue.Folder"><value>Folder</value></data>
+  <data name="Button.RunCount"><value>{0}: {1} file(s)</value></data>
+  <data name="Command.Options"><value>Options</value></data>
+  <data name="Command.Change"><value>Change</value></data>
+  <data name="Message.AddFiles"><value>Add files to get started</value></data>
+  <data name="Summary.Level"><value>Level {0}</value></data>
+  <data name="Summary.Solid"><value>solid mode</value></data>
+  <data name="Summary.Block"><value>block mode</value></data>
+  <data name="Summary.VerifyQuick"><value>quick verification</value></data>
+  <data name="Summary.VerifyFull"><value>full verification</value></data>
+  <data name="Summary.OutputSame"><value>output next to the original</value></data>
+  <data name="Summary.Output"><value>output to {0}</value></data>
+  <data name="Info.KeysReady.Title"><value>Keys ready</value></data>
+  <data name="Info.KeysReady.Text"><value>prod.keys was loaded from {0}</value></data>
+  <data name="Info.KeysMissing.Title"><value>Keys missing</value></data>
+  <data name="Info.KeysMissing.Text"><value>prod.keys was not found in {0}. Choose the folder in Settings.</value></data>
+  <data name="Description.Compress"><value>Converts NSP and XCI into NSZ and XCZ without losing data.</value></data>
+  <data name="Description.Decompress"><value>Restores NSZ and XCZ to their original NSP and XCI.</value></data>
+  <data name="Description.Verify"><value>Checks that files are complete and undamaged.</value></data>
+  <data name="Description.Info"><value>Shows the technical details of each file's content.</value></data>
+  <data name="Description.TitleKeys"><value>Extracts the title keys from the queued files.</value></data>
+  <data name="Description.Extract"><value>Extracts the content of the files into a folder.</value></data>
+  <data name="Description.Create"><value>Packs the content of a folder into an NSP.</value></data>
+  <data name="Description.Undupe"><value>Finds copies and repeated versions among the files.</value></data>
 </root>

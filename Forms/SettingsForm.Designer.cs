@@ -227,7 +227,7 @@ partial class SettingsForm
         // settingsHeaderLabel
         //
         settingsHeaderLabel.AutoEllipsis = true;
-        settingsHeaderLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+        settingsHeaderLabel.Font = new Font("Segoe UI Semibold", 16F);
         settingsHeaderLabel.Location = new Point(18, 18);
         settingsHeaderLabel.Name = "settingsHeaderLabel";
         settingsHeaderLabel.Size = new Size(200, 34);
@@ -250,14 +250,14 @@ partial class SettingsForm
         navGeneralButton.Caption = "General";
         navGeneralButton.CaptionAlign = ContentAlignment.MiddleLeft;
         navGeneralButton.Cursor = Cursors.Hand;
-        navGeneralButton.Location = new Point(12, 124);
+        navGeneralButton.Location = new Point(8, 124);
         navGeneralButton.Mode = ButtonMode.OptionButton;
         navGeneralButton.Name = "navGeneralButton";
         navGeneralButton.Picture = (Image)resources.GetObject("navGeneralButton.Picture");
         navGeneralButton.PictureAlign = ImagePlacement.LeftEdge;
-        navGeneralButton.PictureSize = ImageSize.Size24x24;
+        navGeneralButton.PictureSize = ImageSize.Size16x16;
         navGeneralButton.ShowFocusRect = false;
-        navGeneralButton.Size = new Size(208, 40);
+        navGeneralButton.Size = new Size(216, 36);
         navGeneralButton.TabIndex = 2;
         navGeneralButton.Tag = "nav";
         navGeneralButton.Value = true;
@@ -270,14 +270,14 @@ partial class SettingsForm
         navAppearanceButton.Caption = "Apariencia";
         navAppearanceButton.CaptionAlign = ContentAlignment.MiddleLeft;
         navAppearanceButton.Cursor = Cursors.Hand;
-        navAppearanceButton.Location = new Point(12, 168);
+        navAppearanceButton.Location = new Point(8, 162);
         navAppearanceButton.Mode = ButtonMode.OptionButton;
         navAppearanceButton.Name = "navAppearanceButton";
         navAppearanceButton.Picture = (Image)resources.GetObject("navAppearanceButton.Picture");
         navAppearanceButton.PictureAlign = ImagePlacement.LeftEdge;
-        navAppearanceButton.PictureSize = ImageSize.Size24x24;
+        navAppearanceButton.PictureSize = ImageSize.Size16x16;
         navAppearanceButton.ShowFocusRect = false;
-        navAppearanceButton.Size = new Size(208, 40);
+        navAppearanceButton.Size = new Size(216, 36);
         navAppearanceButton.TabIndex = 3;
         navAppearanceButton.Tag = "nav";
         navAppearanceButton.Click += SectionButton_Click;
@@ -289,14 +289,14 @@ partial class SettingsForm
         navPerformanceButton.Caption = "Rendimiento";
         navPerformanceButton.CaptionAlign = ContentAlignment.MiddleLeft;
         navPerformanceButton.Cursor = Cursors.Hand;
-        navPerformanceButton.Location = new Point(12, 212);
+        navPerformanceButton.Location = new Point(8, 200);
         navPerformanceButton.Mode = ButtonMode.OptionButton;
         navPerformanceButton.Name = "navPerformanceButton";
         navPerformanceButton.Picture = (Image)resources.GetObject("navPerformanceButton.Picture");
         navPerformanceButton.PictureAlign = ImagePlacement.LeftEdge;
-        navPerformanceButton.PictureSize = ImageSize.Size24x24;
+        navPerformanceButton.PictureSize = ImageSize.Size16x16;
         navPerformanceButton.ShowFocusRect = false;
-        navPerformanceButton.Size = new Size(208, 40);
+        navPerformanceButton.Size = new Size(216, 36);
         navPerformanceButton.TabIndex = 4;
         navPerformanceButton.Tag = "nav";
         navPerformanceButton.Click += SectionButton_Click;
@@ -308,14 +308,14 @@ partial class SettingsForm
         navCompressionButton.Caption = "Compresión";
         navCompressionButton.CaptionAlign = ContentAlignment.MiddleLeft;
         navCompressionButton.Cursor = Cursors.Hand;
-        navCompressionButton.Location = new Point(12, 256);
+        navCompressionButton.Location = new Point(8, 238);
         navCompressionButton.Mode = ButtonMode.OptionButton;
         navCompressionButton.Name = "navCompressionButton";
         navCompressionButton.Picture = (Image)resources.GetObject("navCompressionButton.Picture");
         navCompressionButton.PictureAlign = ImagePlacement.LeftEdge;
-        navCompressionButton.PictureSize = ImageSize.Size24x24;
+        navCompressionButton.PictureSize = ImageSize.Size16x16;
         navCompressionButton.ShowFocusRect = false;
-        navCompressionButton.Size = new Size(208, 40);
+        navCompressionButton.Size = new Size(216, 36);
         navCompressionButton.TabIndex = 5;
         navCompressionButton.Tag = "nav";
         navCompressionButton.Click += SectionButton_Click;
@@ -327,14 +327,14 @@ partial class SettingsForm
         navVerificationButton.Caption = "Verificación";
         navVerificationButton.CaptionAlign = ContentAlignment.MiddleLeft;
         navVerificationButton.Cursor = Cursors.Hand;
-        navVerificationButton.Location = new Point(12, 300);
+        navVerificationButton.Location = new Point(8, 276);
         navVerificationButton.Mode = ButtonMode.OptionButton;
         navVerificationButton.Name = "navVerificationButton";
         navVerificationButton.Picture = (Image)resources.GetObject("navVerificationButton.Picture");
         navVerificationButton.PictureAlign = ImagePlacement.LeftEdge;
-        navVerificationButton.PictureSize = ImageSize.Size24x24;
+        navVerificationButton.PictureSize = ImageSize.Size16x16;
         navVerificationButton.ShowFocusRect = false;
-        navVerificationButton.Size = new Size(208, 40);
+        navVerificationButton.Size = new Size(216, 36);
         navVerificationButton.TabIndex = 6;
         navVerificationButton.Tag = "nav";
         navVerificationButton.Click += SectionButton_Click;
@@ -346,14 +346,14 @@ partial class SettingsForm
         navDeduplicationButton.Caption = "Deduplicación";
         navDeduplicationButton.CaptionAlign = ContentAlignment.MiddleLeft;
         navDeduplicationButton.Cursor = Cursors.Hand;
-        navDeduplicationButton.Location = new Point(12, 344);
+        navDeduplicationButton.Location = new Point(8, 314);
         navDeduplicationButton.Mode = ButtonMode.OptionButton;
         navDeduplicationButton.Name = "navDeduplicationButton";
         navDeduplicationButton.Picture = (Image)resources.GetObject("navDeduplicationButton.Picture");
         navDeduplicationButton.PictureAlign = ImagePlacement.LeftEdge;
-        navDeduplicationButton.PictureSize = ImageSize.Size24x24;
+        navDeduplicationButton.PictureSize = ImageSize.Size16x16;
         navDeduplicationButton.ShowFocusRect = false;
-        navDeduplicationButton.Size = new Size(208, 40);
+        navDeduplicationButton.Size = new Size(216, 36);
         navDeduplicationButton.TabIndex = 7;
         navDeduplicationButton.Tag = "nav";
         navDeduplicationButton.Click += SectionButton_Click;
@@ -365,14 +365,14 @@ partial class SettingsForm
         navAdvancedButton.Caption = "Avanzado";
         navAdvancedButton.CaptionAlign = ContentAlignment.MiddleLeft;
         navAdvancedButton.Cursor = Cursors.Hand;
-        navAdvancedButton.Location = new Point(12, 388);
+        navAdvancedButton.Location = new Point(8, 352);
         navAdvancedButton.Mode = ButtonMode.OptionButton;
         navAdvancedButton.Name = "navAdvancedButton";
         navAdvancedButton.Picture = (Image)resources.GetObject("navAdvancedButton.Picture");
         navAdvancedButton.PictureAlign = ImagePlacement.LeftEdge;
-        navAdvancedButton.PictureSize = ImageSize.Size24x24;
+        navAdvancedButton.PictureSize = ImageSize.Size16x16;
         navAdvancedButton.ShowFocusRect = false;
-        navAdvancedButton.Size = new Size(208, 40);
+        navAdvancedButton.Size = new Size(216, 36);
         navAdvancedButton.TabIndex = 8;
         navAdvancedButton.Tag = "nav";
         navAdvancedButton.Click += SectionButton_Click;
@@ -414,7 +414,7 @@ partial class SettingsForm
         //
         // generalTitleLabel
         //
-        generalTitleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        generalTitleLabel.Font = new Font("Segoe UI Semibold", 12F);
         generalTitleLabel.Location = new Point(20, 16);
         generalTitleLabel.Name = "generalTitleLabel";
         generalTitleLabel.Size = new Size(400, 26);
@@ -424,7 +424,7 @@ partial class SettingsForm
         // executableLabel
         //
         executableLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        executableLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        executableLabel.Font = new Font("Segoe UI", 9F);
         executableLabel.Location = new Point(20, 56);
         executableLabel.Name = "executableLabel";
         executableLabel.Size = new Size(640, 20);
@@ -454,7 +454,7 @@ partial class SettingsForm
         // keysLabel
         //
         keysLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        keysLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        keysLabel.Font = new Font("Segoe UI", 9F);
         keysLabel.Location = new Point(20, 122);
         keysLabel.Name = "keysLabel";
         keysLabel.Size = new Size(640, 20);
@@ -493,7 +493,7 @@ partial class SettingsForm
         keysBrowseButton.Name = "keysBrowseButton";
         keysBrowseButton.Picture = (Image)resources.GetObject("keysBrowseButton.Picture");
         keysBrowseButton.PictureAlign = ImagePlacement.TopCenter;
-        keysBrowseButton.PictureSize = ImageSize.Size24x24;
+        keysBrowseButton.PictureSize = ImageSize.Size16x16;
         keysBrowseButton.ShowFocusRect = false;
         keysBrowseButton.Size = new Size(48, 32);
         keysBrowseButton.TabIndex = 5;
@@ -502,7 +502,7 @@ partial class SettingsForm
         // outputLabel
         //
         outputLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        outputLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        outputLabel.Font = new Font("Segoe UI", 9F);
         outputLabel.Location = new Point(20, 188);
         outputLabel.Name = "outputLabel";
         outputLabel.Size = new Size(640, 20);
@@ -541,7 +541,7 @@ partial class SettingsForm
         outputBrowseButton.Name = "outputBrowseButton";
         outputBrowseButton.Picture = (Image)resources.GetObject("outputBrowseButton.Picture");
         outputBrowseButton.PictureAlign = ImagePlacement.TopCenter;
-        outputBrowseButton.PictureSize = ImageSize.Size24x24;
+        outputBrowseButton.PictureSize = ImageSize.Size16x16;
         outputBrowseButton.ShowFocusRect = false;
         outputBrowseButton.Size = new Size(48, 32);
         outputBrowseButton.TabIndex = 8;
@@ -562,7 +562,7 @@ partial class SettingsForm
         //
         // appearanceTitleLabel
         //
-        appearanceTitleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        appearanceTitleLabel.Font = new Font("Segoe UI Semibold", 12F);
         appearanceTitleLabel.Location = new Point(20, 16);
         appearanceTitleLabel.Name = "appearanceTitleLabel";
         appearanceTitleLabel.Size = new Size(400, 26);
@@ -571,7 +571,7 @@ partial class SettingsForm
         //
         // languageLabel
         //
-        languageLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        languageLabel.Font = new Font("Segoe UI", 9F);
         languageLabel.Location = new Point(20, 56);
         languageLabel.Name = "languageLabel";
         languageLabel.Size = new Size(260, 20);
@@ -620,7 +620,7 @@ partial class SettingsForm
         //
         // performanceTitleLabel
         //
-        performanceTitleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        performanceTitleLabel.Font = new Font("Segoe UI Semibold", 12F);
         performanceTitleLabel.Location = new Point(20, 16);
         performanceTitleLabel.Name = "performanceTitleLabel";
         performanceTitleLabel.Size = new Size(400, 26);
@@ -629,7 +629,7 @@ partial class SettingsForm
         //
         // levelLabel
         //
-        levelLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        levelLabel.Font = new Font("Segoe UI", 9F);
         levelLabel.Location = new Point(20, 56);
         levelLabel.Name = "levelLabel";
         levelLabel.Size = new Size(190, 20);
@@ -649,7 +649,7 @@ partial class SettingsForm
         //
         // blockSizeLabel
         //
-        blockSizeLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        blockSizeLabel.Font = new Font("Segoe UI", 9F);
         blockSizeLabel.Location = new Point(230, 56);
         blockSizeLabel.Name = "blockSizeLabel";
         blockSizeLabel.Size = new Size(190, 20);
@@ -669,7 +669,7 @@ partial class SettingsForm
         //
         // threadsLabel
         //
-        threadsLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        threadsLabel.Font = new Font("Segoe UI", 9F);
         threadsLabel.Location = new Point(440, 56);
         threadsLabel.Name = "threadsLabel";
         threadsLabel.Size = new Size(190, 20);
@@ -687,7 +687,7 @@ partial class SettingsForm
         //
         // multiLabel
         //
-        multiLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        multiLabel.Font = new Font("Segoe UI", 9F);
         multiLabel.Location = new Point(20, 116);
         multiLabel.Name = "multiLabel";
         multiLabel.Size = new Size(190, 20);
@@ -707,7 +707,7 @@ partial class SettingsForm
         //
         // depthLabel
         //
-        depthLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        depthLabel.Font = new Font("Segoe UI", 9F);
         depthLabel.Location = new Point(230, 116);
         depthLabel.Name = "depthLabel";
         depthLabel.Size = new Size(190, 20);
@@ -744,7 +744,7 @@ partial class SettingsForm
         //
         // compressionTitleLabel
         //
-        compressionTitleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        compressionTitleLabel.Font = new Font("Segoe UI Semibold", 12F);
         compressionTitleLabel.Location = new Point(20, 16);
         compressionTitleLabel.Name = "compressionTitleLabel";
         compressionTitleLabel.Size = new Size(400, 26);
@@ -835,7 +835,7 @@ partial class SettingsForm
         //
         // verificationTitleLabel
         //
-        verificationTitleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        verificationTitleLabel.Font = new Font("Segoe UI Semibold", 12F);
         verificationTitleLabel.Location = new Point(20, 16);
         verificationTitleLabel.Name = "verificationTitleLabel";
         verificationTitleLabel.Size = new Size(400, 26);
@@ -844,7 +844,7 @@ partial class SettingsForm
         //
         // verifyLabel
         //
-        verifyLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        verifyLabel.Font = new Font("Segoe UI", 9F);
         verifyLabel.Location = new Point(20, 56);
         verifyLabel.Name = "verifyLabel";
         verifyLabel.Size = new Size(260, 20);
@@ -883,7 +883,7 @@ partial class SettingsForm
         //
         // deduplicationTitleLabel
         //
-        deduplicationTitleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        deduplicationTitleLabel.Font = new Font("Segoe UI Semibold", 12F);
         deduplicationTitleLabel.Location = new Point(20, 16);
         deduplicationTitleLabel.Name = "deduplicationTitleLabel";
         deduplicationTitleLabel.Size = new Size(400, 26);
@@ -933,7 +933,7 @@ partial class SettingsForm
         // priorityLabel
         //
         priorityLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        priorityLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        priorityLabel.Font = new Font("Segoe UI", 9F);
         priorityLabel.Location = new Point(20, 128);
         priorityLabel.Name = "priorityLabel";
         priorityLabel.Size = new Size(640, 20);
@@ -962,7 +962,7 @@ partial class SettingsForm
         // whitelistLabel
         //
         whitelistLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        whitelistLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        whitelistLabel.Font = new Font("Segoe UI", 9F);
         whitelistLabel.Location = new Point(20, 194);
         whitelistLabel.Name = "whitelistLabel";
         whitelistLabel.Size = new Size(640, 20);
@@ -991,7 +991,7 @@ partial class SettingsForm
         // blacklistLabel
         //
         blacklistLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        blacklistLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        blacklistLabel.Font = new Font("Segoe UI", 9F);
         blacklistLabel.Location = new Point(20, 260);
         blacklistLabel.Name = "blacklistLabel";
         blacklistLabel.Size = new Size(640, 20);
@@ -1035,7 +1035,7 @@ partial class SettingsForm
         //
         // advancedTitleLabel
         //
-        advancedTitleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        advancedTitleLabel.Font = new Font("Segoe UI Semibold", 12F);
         advancedTitleLabel.Location = new Point(20, 16);
         advancedTitleLabel.Name = "advancedTitleLabel";
         advancedTitleLabel.Size = new Size(400, 26);
@@ -1045,7 +1045,7 @@ partial class SettingsForm
         // extractRegexLabel
         //
         extractRegexLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        extractRegexLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        extractRegexLabel.Font = new Font("Segoe UI", 9F);
         extractRegexLabel.Location = new Point(20, 56);
         extractRegexLabel.Name = "extractRegexLabel";
         extractRegexLabel.Size = new Size(640, 20);
@@ -1140,13 +1140,13 @@ partial class SettingsForm
         cancelButton.Caption = "Cancelar";
         cancelButton.Cursor = Cursors.Hand;
         cancelButton.DialogResult = DialogResult.Cancel;
-        cancelButton.Location = new Point(660, 14);
+        cancelButton.Location = new Point(672, 16);
         cancelButton.Name = "cancelButton";
         cancelButton.Picture = (Image)resources.GetObject("cancelButton.Picture");
         cancelButton.PictureAlign = ImagePlacement.LeftOfCaption;
-        cancelButton.PictureSize = ImageSize.Size24x24;
+        cancelButton.PictureSize = ImageSize.Size16x16;
         cancelButton.ShowFocusRect = false;
-        cancelButton.Size = new Size(124, 40);
+        cancelButton.Size = new Size(120, 36);
         cancelButton.TabIndex = 1;
         //
         // saveButton
@@ -1156,14 +1156,14 @@ partial class SettingsForm
         saveButton.ButtonStyle = BackStyle.Flat;
         saveButton.Caption = "Guardar cambios";
         saveButton.Cursor = Cursors.Hand;
-        saveButton.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-        saveButton.Location = new Point(796, 14);
+        saveButton.Font = new Font("Segoe UI Semibold", 10F);
+        saveButton.Location = new Point(800, 16);
         saveButton.Name = "saveButton";
         saveButton.Picture = (Image)resources.GetObject("saveButton.Picture");
         saveButton.PictureAlign = ImagePlacement.LeftOfCaption;
-        saveButton.PictureSize = ImageSize.Size24x24;
+        saveButton.PictureSize = ImageSize.Size16x16;
         saveButton.ShowFocusRect = false;
-        saveButton.Size = new Size(160, 40);
+        saveButton.Size = new Size(156, 36);
         saveButton.TabIndex = 2;
         saveButton.Tag = "primario";
         saveButton.Click += SaveButton_Click;
