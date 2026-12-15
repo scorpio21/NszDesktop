@@ -1,5 +1,9 @@
 # NSZ Desktop
 
+<p align="center">
+  <img src="docs/screenshot.png" alt="Ventana principal de NSZ Desktop en modo oscuro" width="640">
+</p>
+
 Frontend Windows Forms para NSZ. El proyecto incluye `Tools\\nsz-cli\\nsz.exe` como motor autónomo compilado desde NSZ; no necesita Python para funcionar.
 
 ## Requisitos
