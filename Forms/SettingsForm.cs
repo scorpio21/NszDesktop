@@ -103,7 +103,23 @@ public partial class SettingsForm : Form
 
     private void ApplyTooltips()
     {
-        toolTip.SetToolTip(executableTextBox, executableLabel.Text); toolTip.SetToolTip(keysTextBox, keysLabel.Text); toolTip.SetToolTip(outputTextBox, outputLabel.Text); toolTip.SetToolTip(levelNumeric, levelLabel.Text); toolTip.SetToolTip(blockSizeNumeric, blockSizeLabel.Text); toolTip.SetToolTip(threadsNumeric, threadsLabel.Text); toolTip.SetToolTip(multiNumeric, multiLabel.Text); toolTip.SetToolTip(depthNumeric, depthLabel.Text); toolTip.SetToolTip(verifyCombo, verifyLabel.Text); toolTip.SetToolTip(extractRegexTextBox, extractRegexLabel.Text); toolTip.SetToolTip(priorityTextBox, priorityLabel.Text); toolTip.SetToolTip(whitelistTextBox, whitelistLabel.Text); toolTip.SetToolTip(blacklistTextBox, blacklistLabel.Text);
+        void Tip(Control control, string key, string? title = null) => ThemeManager.SetToolTip(toolTip, control, title, UiText.Get(key));
+        Tip(navGeneralButton, "Tip.Nav.General"); Tip(navAppearanceButton, "Tip.Nav.Appearance"); Tip(navPerformanceButton, "Tip.Nav.Performance");
+        Tip(navCompressionButton, "Tip.Nav.Compression"); Tip(navVerificationButton, "Tip.Nav.Verification");
+        Tip(navDeduplicationButton, "Tip.Nav.Deduplication"); Tip(navAdvancedButton, "Tip.Nav.Advanced");
+        Tip(executableTextBox, "Tip.Executable", executableLabel.Text); Tip(keysTextBox, "Tip.Keys", keysLabel.Text); Tip(outputTextBox, "Tip.Output", outputLabel.Text);
+        Tip(keysBrowseButton, "Tip.KeysBrowse", keysLabel.Text); Tip(outputBrowseButton, "Tip.OutputBrowse", outputLabel.Text);
+        Tip(languageCombo, "Tip.Language", languageLabel.Text); Tip(darkModeCheckBox, "Tip.DarkMode");
+        Tip(levelNumeric, "Tip.Level", levelLabel.Text); Tip(blockSizeNumeric, "Tip.BlockSize", blockSizeLabel.Text); Tip(threadsNumeric, "Tip.Threads", threadsLabel.Text);
+        Tip(multiNumeric, "Tip.Multi", multiLabel.Text); Tip(depthNumeric, "Tip.Depth", depthLabel.Text);
+        Tip(blockCheckBox, "Tip.Block"); Tip(solidCheckBox, "Tip.Solid"); Tip(longCheckBox, "Tip.Long"); Tip(keepCheckBox, "Tip.Keep");
+        Tip(fixPaddingCheckBox, "Tip.FixPadding"); Tip(overwriteCheckBox, "Tip.Overwrite"); Tip(removeSourceCheckBox, "Tip.RemoveSource");
+        Tip(verifyCombo, "Tip.Verify", verifyLabel.Text);
+        Tip(undupeDryRunCheckBox, "Tip.DryRun"); Tip(undupeRenameCheckBox, "Tip.Rename"); Tip(undupeHardlinkCheckBox, "Tip.Hardlink"); Tip(undupeOldVersionsCheckBox, "Tip.OldVersions");
+        Tip(priorityTextBox, "Tip.Priority", priorityLabel.Text); Tip(whitelistTextBox, "Tip.Whitelist", whitelistLabel.Text); Tip(blacklistTextBox, "Tip.Blacklist", blacklistLabel.Text);
+        Tip(extractRegexTextBox, "Tip.ExtractRegex", extractRegexLabel.Text); Tip(parseCnmtCheckBox, "Tip.ParseCnmt"); Tip(removeOldVersionCheckBox, "Tip.RemoveOld");
+        Tip(machineReadableCheckBox, "Tip.Machine"); Tip(minimalOutputCheckBox, "Tip.Minimal");
+        Tip(saveButton, "Tip.Save"); Tip(cancelButton, "Tip.Cancel");
     }
 
     /// <summary>Navegación lateral: desplaza el área de contenido hasta la tarjeta elegida.</summary>

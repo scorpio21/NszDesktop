@@ -46,4 +46,127 @@
   <data name="Description.Extract"><value>Extrae el contenido de los archivos a una carpeta.</value></data>
   <data name="Description.Create"><value>Empaqueta el contenido de una carpeta en un NSP.</value></data>
   <data name="Description.Undupe"><value>Detecta copias y versiones repetidas entre los archivos.</value></data>
+  <data name="Tip.Nav.General" xml:space="preserve">
+    <value>Ejecutable de nsz, carpeta de claves y carpeta de salida.</value>
+  </data>
+  <data name="Tip.Nav.Appearance" xml:space="preserve">
+    <value>Idioma de la interfaz y modo oscuro.</value>
+  </data>
+  <data name="Tip.Nav.Performance" xml:space="preserve">
+    <value>Nivel de compresión, tamaño de bloque, hilos y tareas en paralelo.</value>
+  </data>
+  <data name="Tip.Nav.Compression" xml:space="preserve">
+    <value>Modo de compresión y qué hacer con los archivos originales.</value>
+  </data>
+  <data name="Tip.Nav.Verification" xml:space="preserve">
+    <value>Comprobación de los archivos después de comprimir o descomprimir.</value>
+  </data>
+  <data name="Tip.Nav.Deduplication" xml:space="preserve">
+    <value>Cómo se detectan y eliminan los juegos duplicados.</value>
+  </data>
+  <data name="Tip.Nav.Advanced" xml:space="preserve">
+    <value>Extracción, lectura de metadatos y formato de la salida de nsz.</value>
+  </data>
+  <data name="Tip.Executable" xml:space="preserve">
+    <value>Ruta de nsz.exe. Por defecto se usa el que viene con NSZ Desktop.</value>
+  </data>
+  <data name="Tip.Keys" xml:space="preserve">
+    <value>Archivo prod.keys o keys.txt, o la carpeta que lo contiene. Por defecto, .switch junto al programa.</value>
+  </data>
+  <data name="Tip.KeysBrowse" xml:space="preserve">
+    <value>Elige la carpeta donde están tus claves.</value>
+  </data>
+  <data name="Tip.Output" xml:space="preserve">
+    <value>Dónde se guardan los archivos generados. Vacío: junto al archivo original.</value>
+  </data>
+  <data name="Tip.OutputBrowse" xml:space="preserve">
+    <value>Elige la carpeta de salida.</value>
+  </data>
+  <data name="Tip.Language" xml:space="preserve">
+    <value>Idioma de la interfaz. Se aplica al momento.</value>
+  </data>
+  <data name="Tip.DarkMode" xml:space="preserve">
+    <value>Cambia entre el tema claro y el oscuro.</value>
+  </data>
+  <data name="Tip.Level" xml:space="preserve">
+    <value>Más alto comprime más pero tarda más y usa más memoria. Por defecto 18, máximo 22.</value>
+  </data>
+  <data name="Tip.BlockSize" xml:space="preserve">
+    <value>Tamaño de bloque como potencia de 2 (entre 14 y 32). 20 equivale a 1 MB.</value>
+  </data>
+  <data name="Tip.Threads" xml:space="preserve">
+    <value>Hilos por compresión. 0 usa todos los núcleos en modo bloque y 3 en modo sólido.</value>
+  </data>
+  <data name="Tip.Multi" xml:space="preserve">
+    <value>Cuántos archivos se comprimen a la vez. Vigila la memoria con niveles por encima de 18.</value>
+  </data>
+  <data name="Tip.Depth" xml:space="preserve">
+    <value>Profundidad máxima al mostrar información o extraer contenedores anidados.</value>
+  </data>
+  <data name="Tip.Block" xml:space="preserve">
+    <value>Permite leer el archivo comprimido sin descomprimirlo entero y usa muchos hilos. Comprime algo menos. Por defecto en XCZ.</value>
+  </data>
+  <data name="Tip.Solid" xml:space="preserve">
+    <value>Comprime un poco más, pero el archivo hay que instalarlo o descomprimirlo para usarlo. Por defecto en NSZ.</value>
+  </data>
+  <data name="Tip.Long" xml:space="preserve">
+    <value>Modo de larga distancia de zstd: comprime más a cambio de más memoria.</value>
+  </data>
+  <data name="Tip.Keep" xml:space="preserve">
+    <value>Conserva todas las particiones para poder recrear el original bit a bit. Necesario para la verificación completa.</value>
+  </data>
+  <data name="Tip.FixPadding" xml:space="preserve">
+    <value>Ajusta el relleno PFS0 al estándar de nxdumptool y No-Intro. Fuerza la verificación rápida.</value>
+  </data>
+  <data name="Tip.Overwrite" xml:space="preserve">
+    <value>Continúa aunque ya exista un archivo con el mismo nombre o Title ID en la carpeta de salida.</value>
+  </data>
+  <data name="Tip.RemoveSource" xml:space="preserve">
+    <value>Borra el archivo original al terminar. Úsalo solo con la verificación activada.</value>
+  </data>
+  <data name="Tip.Verify" xml:space="preserve">
+    <value>Rápida: comprueba los hashes de los NCA. Completa: también el hash SHA-256 del NSP (requiere Conservar todo).</value>
+  </data>
+  <data name="Tip.DryRun" xml:space="preserve">
+    <value>Muestra qué archivos se borrarían, sin borrar nada.</value>
+  </data>
+  <data name="Tip.Rename" xml:space="preserve">
+    <value>Renombra los archivos al formato mínimo [TitleId][vVersión].nsz.</value>
+  </data>
+  <data name="Tip.Hardlink" xml:space="preserve">
+    <value>Crea enlaces duros con el formato mínimo [TitleId][vVersión].nsz, sin tocar los originales.</value>
+  </data>
+  <data name="Tip.OldVersions" xml:space="preserve">
+    <value>Borra las versiones antiguas cuando hay una más nueva del mismo Title ID.</value>
+  </data>
+  <data name="Tip.Priority" xml:space="preserve">
+    <value>Expresión regular de los duplicados que se borran primero. Ejemplo: ^.*\.(nsp|xci)$</value>
+  </data>
+  <data name="Tip.Whitelist" xml:space="preserve">
+    <value>Expresión regular de los archivos que nunca se borran. Ejemplo: ^.*\.(nsz|xcz)$</value>
+  </data>
+  <data name="Tip.Blacklist" xml:space="preserve">
+    <value>Expresión regular de los archivos que se borran siempre, aunque no estén duplicados. ¡Cuidado!</value>
+  </data>
+  <data name="Tip.ExtractRegex" xml:space="preserve">
+    <value>Expresión regular de los archivos que se extraen del contenedor. Ejemplo: ^.*\.(cert|tik)$</value>
+  </data>
+  <data name="Tip.ParseCnmt" xml:space="preserve">
+    <value>Lee el Title ID y la versión del contenido en vez de fiarse del nombre del archivo.</value>
+  </data>
+  <data name="Tip.RemoveOld" xml:space="preserve">
+    <value>Borra las versiones anteriores que encuentre en la carpeta de salida.</value>
+  </data>
+  <data name="Tip.Machine" xml:space="preserve">
+    <value>Salida de nsz pensada para procesarla con programas, sin formato.</value>
+  </data>
+  <data name="Tip.Minimal" xml:space="preserve">
+    <value>Solo muestra el progreso: porcentaje y paso actual.</value>
+  </data>
+  <data name="Tip.Save" xml:space="preserve">
+    <value>Guarda los cambios y cierra la ventana (Intro).</value>
+  </data>
+  <data name="Tip.Cancel" xml:space="preserve">
+    <value>Cierra sin guardar los cambios (Esc).</value>
+  </data>
 </root>

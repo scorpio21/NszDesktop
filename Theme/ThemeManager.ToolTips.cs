@@ -21,6 +21,16 @@ public static partial class ThemeManager
     private static readonly Font TipTitleFont = new("Segoe UI Semibold", 9.5F);
     private static readonly Font TipTextFont = new("Segoe UI", 9F);
 
+    private static readonly ConditionalWeakTable<Control, string> TipTitles = new();
+
+    /// <summary>Asigna una ayuda con título propio (p. ej. la etiqueta de un campo). Los botones y casillas usan su texto.</summary>
+    public static void SetToolTip(ToolTip tip, Control control, string? title, string text)
+    {
+        if (string.IsNullOrWhiteSpace(title)) TipTitles.Remove(control);
+        else TipTitles.AddOrUpdate(control, title.Trim());
+        tip.SetToolTip(control, text);
+    }
+
     private static void StyleToolTips(Form form)
     {
         var field = form.GetType().GetField("components", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -42,13 +52,16 @@ public static partial class ThemeManager
 
     private static int Scale(Control control, int value) => Math.Max(1, (int)Math.Round(value * control.DeviceDpi / 96.0));
 
-    /// <summary>Título = texto del botón; los campos (sin título propio o con el mismo texto) solo muestran la descripción.</summary>
+    /// <summary>Título: el asignado con <see cref="SetToolTip"/>, o el texto del botón o casilla. Si coincide con la descripción, se omite.</summary>
     private static (string? Title, string Text, Image? Icon) TipContent(Control control, string text)
     {
-        if (control is not LaVolpeButton button) return (null, text, null);
-        var title = button.Caption?.Replace("&", "").Trim();
+        var button = control as LaVolpeButton;
+        string? title = TipTitles.TryGetValue(control, out var own) ? own
+            : button is not null ? button.Caption
+            : control is CheckBox or RadioButton ? control.Text : null;
+        title = title?.Replace("&", "").Trim();
         if (string.IsNullOrEmpty(title) || string.Equals(title, text.Trim(), StringComparison.CurrentCultureIgnoreCase)) title = null;
-        return (title, text, button.Picture is null ? null : TipIcon(button));
+        return (title, text, button?.Picture is null ? null : TipIcon(button));
     }
 
     /// <summary>El icono del botón está teñido para su fondo (p. ej. negro sobre el acento); aquí se tiñe con el acento.</summary>
