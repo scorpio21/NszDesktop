@@ -10,6 +10,13 @@
     <ApplicationIcon>Resources\app.ico</ApplicationIcon>
     <RootNamespace>NszDesktop</RootNamespace>
   </PropertyGroup>
+  <!-- Carpeta vacía para las claves (prod.keys / keys.txt) junto al ejecutable, al compilar y al publicar. -->
+  <Target Name="CreateKeysFolder" AfterTargets="Build">
+    <MakeDir Directories="$(OutDir).switch" />
+  </Target>
+  <Target Name="CreateKeysFolderOnPublish" AfterTargets="Publish">
+    <MakeDir Directories="$(PublishDir).switch" />
+  </Target>
   <ItemGroup>
     <Content Include="Tools\nsz-cli\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
   </ItemGroup>

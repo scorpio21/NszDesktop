@@ -10,13 +10,25 @@ public sealed class ConfigurationService : IConfigurationService
 
     public async Task<AppSettings> LoadAsync(CancellationToken cancellationToken = default)
     {
-        if (!File.Exists(_filePath)) return CreateDefaultSettings();
+        if (!File.Exists(_filePath)) return EnsureKeysFolder(CreateDefaultSettings());
         await using var stream = File.OpenRead(_filePath);
         var settings = await JsonSerializer.DeserializeAsync<AppSettings>(stream, cancellationToken: cancellationToken)
             ?? CreateDefaultSettings();
         if ((settings.Executable == "nsz" || settings.Executable.EndsWith("nsz-cli.exe", StringComparison.OrdinalIgnoreCase) || !File.Exists(settings.Executable)) && TryFindBundledExecutable() is string bundledExecutable)
             settings.Executable = bundledExecutable;
-        settings.KeysPath ??= Path.Combine(AppContext.BaseDirectory, ".switch");
+        settings.KeysPath ??= DefaultKeysFolder;
+        return EnsureKeysFolder(settings);
+    }
+
+    private static string DefaultKeysFolder => Path.Combine(AppContext.BaseDirectory, ".switch");
+
+    /// <summary>Crea la carpeta de claves por defecto (junto al ejecutable) para que el usuario sepa dónde poner prod.keys.</summary>
+    private static AppSettings EnsureKeysFolder(AppSettings settings)
+    {
+        var path = settings.KeysPath;
+        if (string.IsNullOrWhiteSpace(path) || File.Exists(path) || Directory.Exists(path)) return settings;
+        if (!string.Equals(Path.GetFullPath(path), Path.GetFullPath(DefaultKeysFolder), StringComparison.OrdinalIgnoreCase)) return settings;
+        try { Directory.CreateDirectory(path); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         return settings;
     }
 

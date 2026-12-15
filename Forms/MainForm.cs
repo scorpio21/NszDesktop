@@ -369,7 +369,7 @@ public partial class MainForm : Form
     private void UpdateKeysInfo()
     {
         var location = string.IsNullOrWhiteSpace(_settings.KeysPath) ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".switch") : _settings.KeysPath;
-        var ready = File.Exists(location) || File.Exists(Path.Combine(location, "prod.keys"));
+        var ready = File.Exists(location) || File.Exists(Path.Combine(location, "prod.keys")) || File.Exists(Path.Combine(location, "keys.txt"));
         infoTitleLabel.Text = UiText.Get(ready ? "Info.KeysReady.Title" : "Info.KeysMissing.Title");
         infoTextLabel.Text = UiText.Format(ready ? "Info.KeysReady.Text" : "Info.KeysMissing.Text", ShortPath(location));
         infoTextLabel.Left = infoTitleLabel.Right + LogicalToDeviceUnits(8);
