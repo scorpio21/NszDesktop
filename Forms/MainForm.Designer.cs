@@ -163,7 +163,7 @@ partial class MainForm
         compressButton.TabIndex = 1;
         compressButton.Tag = "nav";
         compressButton.Value = true;
-        compressButton.Click += CompressButton_Click;
+        compressButton.SelectedChanged += CompressButton_SelectedChanged;
         //
         // decompressButton
         //
@@ -184,7 +184,7 @@ partial class MainForm
         decompressButton.Size = new Size(248, 36);
         decompressButton.TabIndex = 2;
         decompressButton.Tag = "nav";
-        decompressButton.Click += DecompressButton_Click;
+        decompressButton.SelectedChanged += DecompressButton_SelectedChanged;
         //
         // verifyButton
         //
@@ -205,7 +205,7 @@ partial class MainForm
         verifyButton.Size = new Size(248, 36);
         verifyButton.TabIndex = 3;
         verifyButton.Tag = "nav";
-        verifyButton.Click += VerifyButton_Click;
+        verifyButton.SelectedChanged += VerifyButton_SelectedChanged;
         //
         // sidebarLine
         //
@@ -234,7 +234,7 @@ partial class MainForm
         infoButton.Size = new Size(248, 36);
         infoButton.TabIndex = 5;
         infoButton.Tag = "nav";
-        infoButton.Click += InfoButton_Click;
+        infoButton.SelectedChanged += InfoButton_SelectedChanged;
         //
         // titleKeysButton
         //
@@ -255,7 +255,7 @@ partial class MainForm
         titleKeysButton.Size = new Size(248, 36);
         titleKeysButton.TabIndex = 6;
         titleKeysButton.Tag = "nav";
-        titleKeysButton.Click += TitleKeysButton_Click;
+        titleKeysButton.SelectedChanged += TitleKeysButton_SelectedChanged;
         //
         // extractButton
         //
@@ -276,7 +276,7 @@ partial class MainForm
         extractButton.Size = new Size(248, 36);
         extractButton.TabIndex = 7;
         extractButton.Tag = "nav";
-        extractButton.Click += ExtractButton_Click;
+        extractButton.SelectedChanged += ExtractButton_SelectedChanged;
         //
         // createButton
         //
@@ -297,7 +297,7 @@ partial class MainForm
         createButton.Size = new Size(248, 36);
         createButton.TabIndex = 8;
         createButton.Tag = "nav";
-        createButton.Click += CreateButton_Click;
+        createButton.SelectedChanged += CreateButton_SelectedChanged;
         //
         // undupeButton
         //
@@ -318,7 +318,7 @@ partial class MainForm
         undupeButton.Size = new Size(248, 36);
         undupeButton.TabIndex = 9;
         undupeButton.Tag = "nav";
-        undupeButton.Click += UndupeButton_Click;
+        undupeButton.SelectedChanged += UndupeButton_SelectedChanged;
         //
         // settingsNavButton
         //

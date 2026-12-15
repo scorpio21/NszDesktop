@@ -12,6 +12,7 @@ public partial class SettingsForm : Form
     private readonly IConfigurationService _configuration;
     private readonly Dictionary<LaVolpeButton, Panel> _sections;
     private bool _navigating;
+    private bool _syncingNav;
     public AppSettings Settings { get; private set; }
 
     public SettingsForm() : this(new ConfigurationService(), new AppSettings())
@@ -123,9 +124,13 @@ public partial class SettingsForm : Form
     }
 
     /// <summary>Navegación lateral: desplaza el área de contenido hasta la tarjeta elegida.</summary>
-    private void SectionButton_Click(object? sender, EventArgs e)
+    /// <remarks>
+    /// LaVolpe marca la opción al recibir el foco (al pulsar o con el teclado) y entonces ya no lanza Click; por eso
+    /// se usa SelectedChanged. Se ignoran las desmarcas y las marcas hechas por código al desplazar con la rueda.
+    /// </remarks>
+    private void SectionButton_SelectedChanged(object? sender, EventArgs e)
     {
-        if (sender is not LaVolpeButton button || !_sections.TryGetValue(button, out var card)) return;
+        if (_syncingNav || sender is not LaVolpeButton { Value: true } button || !_sections.TryGetValue(button, out var card)) return;
         _navigating = true;
         try
         {
@@ -152,8 +157,13 @@ public partial class SettingsForm : Form
     private void MarkActive(LaVolpeButton active)
     {
         // LaVolpe agrupa los OptionButton del mismo contenedor: primero se desmarcan los demás y al final se marca el activo.
-        foreach (var button in _sections.Keys) if (!ReferenceEquals(button, active)) button.Value = false;
-        active.Value = true;
+        _syncingNav = true;
+        try
+        {
+            foreach (var button in _sections.Keys) if (!ReferenceEquals(button, active)) button.Value = false;
+            active.Value = true;
+        }
+        finally { _syncingNav = false; }
     }
 
     private static AppSettings Copy(AppSettings source) => new()

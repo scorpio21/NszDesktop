@@ -269,7 +269,19 @@ public static partial class ThemeManager
         RoundSpecs.AddOrUpdate(control, new[] { radius, inset });
         control.SizeChanged -= OnRoundedSizeChanged;
         control.SizeChanged += OnRoundedSizeChanged;
+        // LaVolpe rehace su Region al crear el handle y al (des)habilitarse, después de lanzar el evento:
+        // se vuelve a poner la nuestra en cuanto termina, o reaparece su borde 3D del canto.
+        control.HandleCreated -= OnRoundedRegionReset;
+        control.HandleCreated += OnRoundedRegionReset;
+        control.EnabledChanged -= OnRoundedRegionReset;
+        control.EnabledChanged += OnRoundedRegionReset;
         SetRoundRegion(control);
+    }
+
+    private static void OnRoundedRegionReset(object? sender, EventArgs e)
+    {
+        var control = (Control)sender!;
+        if (control.IsHandleCreated && !control.IsDisposed) control.BeginInvoke(() => { if (!control.IsDisposed) SetRoundRegion(control); });
     }
 
     private static void OnRoundedSizeChanged(object? sender, EventArgs e) => SetRoundRegion((Control)sender!);

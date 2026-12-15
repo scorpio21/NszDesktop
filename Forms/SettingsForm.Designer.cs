@@ -261,7 +261,7 @@ partial class SettingsForm
         navGeneralButton.TabIndex = 2;
         navGeneralButton.Tag = "nav";
         navGeneralButton.Value = true;
-        navGeneralButton.Click += SectionButton_Click;
+        navGeneralButton.SelectedChanged += SectionButton_SelectedChanged;
         //
         // navAppearanceButton
         //
@@ -280,7 +280,7 @@ partial class SettingsForm
         navAppearanceButton.Size = new Size(216, 36);
         navAppearanceButton.TabIndex = 3;
         navAppearanceButton.Tag = "nav";
-        navAppearanceButton.Click += SectionButton_Click;
+        navAppearanceButton.SelectedChanged += SectionButton_SelectedChanged;
         //
         // navPerformanceButton
         //
@@ -299,7 +299,7 @@ partial class SettingsForm
         navPerformanceButton.Size = new Size(216, 36);
         navPerformanceButton.TabIndex = 4;
         navPerformanceButton.Tag = "nav";
-        navPerformanceButton.Click += SectionButton_Click;
+        navPerformanceButton.SelectedChanged += SectionButton_SelectedChanged;
         //
         // navCompressionButton
         //
@@ -318,7 +318,7 @@ partial class SettingsForm
         navCompressionButton.Size = new Size(216, 36);
         navCompressionButton.TabIndex = 5;
         navCompressionButton.Tag = "nav";
-        navCompressionButton.Click += SectionButton_Click;
+        navCompressionButton.SelectedChanged += SectionButton_SelectedChanged;
         //
         // navVerificationButton
         //
@@ -337,7 +337,7 @@ partial class SettingsForm
         navVerificationButton.Size = new Size(216, 36);
         navVerificationButton.TabIndex = 6;
         navVerificationButton.Tag = "nav";
-        navVerificationButton.Click += SectionButton_Click;
+        navVerificationButton.SelectedChanged += SectionButton_SelectedChanged;
         //
         // navDeduplicationButton
         //
@@ -356,7 +356,7 @@ partial class SettingsForm
         navDeduplicationButton.Size = new Size(216, 36);
         navDeduplicationButton.TabIndex = 7;
         navDeduplicationButton.Tag = "nav";
-        navDeduplicationButton.Click += SectionButton_Click;
+        navDeduplicationButton.SelectedChanged += SectionButton_SelectedChanged;
         //
         // navAdvancedButton
         //
@@ -375,7 +375,7 @@ partial class SettingsForm
         navAdvancedButton.Size = new Size(216, 36);
         navAdvancedButton.TabIndex = 8;
         navAdvancedButton.Tag = "nav";
-        navAdvancedButton.Click += SectionButton_Click;
+        navAdvancedButton.SelectedChanged += SectionButton_SelectedChanged;
         //
         // contentScroll
         //

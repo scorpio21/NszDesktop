@@ -22,6 +22,7 @@ public partial class MainForm : Form
     private readonly Dictionary<string, long> _sizes = new(StringComparer.OrdinalIgnoreCase);
     private AppSettings _settings = new();
     private OperationType _selectedOperation = OperationType.Compress;
+    private bool _syncingNav;
     private CancellationTokenSource? _operationCancellation;
     private RunState _state = RunState.Ready;
     private bool _running;
@@ -217,14 +218,24 @@ public partial class MainForm : Form
 
     private void CancelButton_Click(object? sender, EventArgs e) => _operationCancellation?.Cancel();
 
-    private void CompressButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.Compress);
-    private void DecompressButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.Decompress);
-    private void VerifyButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.Verify);
-    private void InfoButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.Info);
-    private void TitleKeysButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.TitleKeys);
-    private void ExtractButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.Extract);
-    private void CreateButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.Create);
-    private void UndupeButton_Click(object? sender, EventArgs e) => SelectOperation(OperationType.Undupe);
+    private void CompressButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.Compress);
+    private void DecompressButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.Decompress);
+    private void VerifyButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.Verify);
+    private void InfoButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.Info);
+    private void TitleKeysButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.TitleKeys);
+    private void ExtractButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.Extract);
+    private void CreateButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.Create);
+    private void UndupeButton_SelectedChanged(object? sender, EventArgs e) => NavSelected(sender, OperationType.Undupe);
+
+    /// <summary>
+    /// LaVolpe marca la opción al recibir el foco (al pulsar el ratón o con el teclado) y entonces ya no lanza Click,
+    /// así que la navegación responde a SelectedChanged. Se ignoran las desmarcas y los cambios hechos por código.
+    /// </summary>
+    private void NavSelected(object? sender, OperationType operation)
+    {
+        if (_syncingNav || sender is not LaVolpeButton { Value: true }) return;
+        SelectOperation(operation);
+    }
 
     private void SelectOperation(OperationType operation)
     {
@@ -233,11 +244,16 @@ public partial class MainForm : Form
         subtitleLabel.Text = UiText.Get("Description." + operation);
         // LaVolpe agrupa los OptionButton del mismo contenedor: primero se desmarcan los demás y al final se marca el activo.
         var active = ButtonFor(operation);
-        foreach (var button in NavButtons)
-            if (!ReferenceEquals(button, active)) button.Value = false;
+        _syncingNav = true;
+        try
+        {
+            foreach (var button in NavButtons)
+                if (!ReferenceEquals(button, active)) button.Value = false;
+            if (active is not null) active.Value = true;
+        }
+        finally { _syncingNav = false; }
         if (active is not null)
         {
-            active.Value = true;
             // Indicador Fluent: píldora de acento de 3 × 16 centrada en el borde izquierdo de la opción activa.
             navIndicator.Location = new Point(active.Left, active.Top + (active.Height - navIndicator.Height) / 2);
             navIndicator.BringToFront();
