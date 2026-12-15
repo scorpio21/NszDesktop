@@ -287,7 +287,16 @@ public partial class MainForm : Form
     {
         if (_running) return;
         using var dialog = new SettingsForm(_configuration, _settings);
-        if (dialog.ShowDialog(this) == DialogResult.OK) _settings = dialog.Settings;
+        // La ventana principal se oculta mientras se configura: Configuración ocupa su lugar (centrada sobre ella
+        // y con su propio botón en la barra de tareas) y al cerrarla vuelve la principal.
+        dialog.StartPosition = FormStartPosition.Manual;
+        dialog.Location = new Point(Left + (Width - dialog.Width) / 2, Top + (Height - dialog.Height) / 2);
+        dialog.ShowInTaskbar = true;
+        DialogResult result;
+        Hide();
+        try { result = dialog.ShowDialog(); }
+        finally { Show(); Activate(); }
+        if (result == DialogResult.OK) _settings = dialog.Settings;
         ApplyLanguage(); // también al cancelar: el diálogo previsualiza tema e idioma y hay que restaurarlos
     }
 
