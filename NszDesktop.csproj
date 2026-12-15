@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>NszDesktop</AssemblyName>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <RootNamespace>NszDesktop</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Tools\nsz-cli\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Botones compilados: se dibujan en el diseñador de Visual Studio (los controles del propio proyecto no). -->
+    <Reference Include="LaVolpe.Buttons.Net">
+      <HintPath>lib\LaVolpe.Buttons.Net.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Forms\MainForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\MainForm.Designer.cs"><DependentUpon>MainForm.cs</DependentUpon></Compile>
+    <EmbeddedResource Update="Forms\MainForm.resx"><DependentUpon>MainForm.cs</DependentUpon><SubType>Designer</SubType></EmbeddedResource>
+    <Compile Update="Forms\SettingsForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\SettingsForm.Designer.cs"><DependentUpon>SettingsForm.cs</DependentUpon></Compile>
+    <EmbeddedResource Update="Forms\SettingsForm.resx"><DependentUpon>SettingsForm.cs</DependentUpon><SubType>Designer</SubType></EmbeddedResource>
+  </ItemGroup>
+</Project>

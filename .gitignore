@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Capturas exportadas del lienzo de diseño
+*@2x.png
+.codebase-memory/
