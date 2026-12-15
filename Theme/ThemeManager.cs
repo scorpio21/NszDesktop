@@ -18,7 +18,7 @@ namespace NszDesktop.Theme;
 /// <item>LaVolpeButton: "primario" (acento), "peligro", "nav" (navegación), "sutil" (sin fondo, texto de acento); sin Tag = estándar.</item>
 /// </list>
 /// </summary>
-public static class ThemeManager
+public static partial class ThemeManager
 {
     private const int CardRadius = 8;
     private const int ControlRadius = 4;
@@ -38,6 +38,7 @@ public static class ThemeManager
         Visit(form, Current.Background);
         form.ResumeLayout(true);
         ApplyTitleBar(form, Current);
+        StyleToolTips(form);
         form.Invalidate(true);
     }
 
